@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" font-family="system-ui,sans-serif">
+<rect width="600" height="340" fill="#ffffff"/>
+<text x="70" y="22" font-size="14" font-weight="600" fill="#111827">Simulated vs real short-write p99 (same arrivals)</text>
+<line x1="70" y1="286.0" x2="582" y2="286.0" stroke="#e5e7eb"/>
+<text x="62" y="290.0" font-size="10" text-anchor="end" fill="#4b5563">0.0</text>
+<line x1="70" y1="224.0" x2="582" y2="224.0" stroke="#e5e7eb"/>
+<text x="62" y="228.0" font-size="10" text-anchor="end" fill="#4b5563">20.6</text>
+<line x1="70" y1="162.0" x2="582" y2="162.0" stroke="#e5e7eb"/>
+<text x="62" y="166.0" font-size="10" text-anchor="end" fill="#4b5563">41.3</text>
+<line x1="70" y1="100.0" x2="582" y2="100.0" stroke="#e5e7eb"/>
+<text x="62" y="104.0" font-size="10" text-anchor="end" fill="#4b5563">61.9</text>
+<line x1="70" y1="38.0" x2="582" y2="38.0" stroke="#e5e7eb"/>
+<text x="62" y="42.0" font-size="10" text-anchor="end" fill="#4b5563">82.6</text>
+<text x="70.0" y="308" font-size="10" text-anchor="middle" fill="#4b5563">256.0</text>
+<text x="285.6" y="308" font-size="10" text-anchor="middle" fill="#4b5563">614.4</text>
+<text x="398.7" y="308" font-size="10" text-anchor="middle" fill="#4b5563">972.8</text>
+<text x="475.9" y="308" font-size="10" text-anchor="middle" fill="#4b5563">1331.2</text>
+<text x="534.6" y="308" font-size="10" text-anchor="middle" fill="#4b5563">1689.6</text>
+<text x="582.0" y="308" font-size="10" text-anchor="middle" fill="#4b5563">2048.0</text>
+<text x="326.0" y="330" font-size="11" text-anchor="middle" fill="#374151">byte budget (KiB, log scale)</text>
+<text x="16" y="162.0" font-size="11" text-anchor="middle" fill="#374151" transform="rotate(-90 16 162.0)">p99 wait (ms)</text>
+<polyline points="70.0,250.8 240.7,250.8 240.7,250.8 240.7,124.3 582.0,241.8" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="70.0" cy="250.8" r="2.8" fill="#2563eb"/>
+<circle cx="240.7" cy="250.8" r="2.8" fill="#2563eb"/>
+<circle cx="240.7" cy="250.8" r="2.8" fill="#2563eb"/>
+<circle cx="240.7" cy="124.3" r="2.8" fill="#2563eb"/>
+<circle cx="582.0" cy="241.8" r="2.8" fill="#2563eb"/>
+<line x1="392" y1="42" x2="408" y2="42" stroke="#2563eb" stroke-width="3"/>
+<text x="414" y="46" font-size="10" fill="#111827">simulated</text>
+<polyline points="70.0,213.6 240.7,235.9 240.7,202.5 240.7,64.6 582.0,235.7" fill="none" stroke="#dc2626" stroke-width="2.2"/>
+<circle cx="70.0" cy="213.6" r="2.8" fill="#dc2626"/>
+<circle cx="240.7" cy="235.9" r="2.8" fill="#dc2626"/>
+<circle cx="240.7" cy="202.5" r="2.8" fill="#dc2626"/>
+<circle cx="240.7" cy="64.6" r="2.8" fill="#dc2626"/>
+<circle cx="582.0" cy="235.7" r="2.8" fill="#dc2626"/>
+<line x1="392" y1="59" x2="408" y2="59" stroke="#dc2626" stroke-width="3"/>
+<text x="414" y="63" font-size="10" fill="#111827">real disk</text>
+</svg>

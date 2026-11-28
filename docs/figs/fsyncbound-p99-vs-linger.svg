@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340" font-family="system-ui,sans-serif">
+<rect width="600" height="340" fill="#ffffff"/>
+<text x="70" y="22" font-size="14" font-weight="600" fill="#111827">Fsync-bound: short-write p99 vs linger (256 KiB batches)</text>
+<line x1="70" y1="286.0" x2="582" y2="286.0" stroke="#e5e7eb"/>
+<text x="62" y="290.0" font-size="10" text-anchor="end" fill="#4b5563">0.0</text>
+<line x1="70" y1="224.0" x2="582" y2="224.0" stroke="#e5e7eb"/>
+<text x="62" y="228.0" font-size="10" text-anchor="end" fill="#4b5563">10.1</text>
+<line x1="70" y1="162.0" x2="582" y2="162.0" stroke="#e5e7eb"/>
+<text x="62" y="166.0" font-size="10" text-anchor="end" fill="#4b5563">20.1</text>
+<line x1="70" y1="100.0" x2="582" y2="100.0" stroke="#e5e7eb"/>
+<text x="62" y="104.0" font-size="10" text-anchor="end" fill="#4b5563">30.2</text>
+<line x1="70" y1="38.0" x2="582" y2="38.0" stroke="#e5e7eb"/>
+<text x="62" y="42.0" font-size="10" text-anchor="end" fill="#4b5563">40.3</text>
+<text x="70.0" y="308" font-size="10" text-anchor="middle" fill="#4b5563">0.0</text>
+<text x="172.4" y="308" font-size="10" text-anchor="middle" fill="#4b5563">6.4</text>
+<text x="274.8" y="308" font-size="10" text-anchor="middle" fill="#4b5563">12.8</text>
+<text x="377.2" y="308" font-size="10" text-anchor="middle" fill="#4b5563">19.2</text>
+<text x="479.6" y="308" font-size="10" text-anchor="middle" fill="#4b5563">25.6</text>
+<text x="582.0" y="308" font-size="10" text-anchor="middle" fill="#4b5563">32.0</text>
+<text x="326.0" y="330" font-size="11" text-anchor="middle" fill="#374151">linger budget (ms)</text>
+<text x="16" y="162.0" font-size="11" text-anchor="middle" fill="#374151" transform="rotate(-90 16 162.0)">p99 wait (ms)</text>
+<polyline points="70.0,262.8 102.0,250.5 134.0,238.2 198.0,213.5 326.0,163.9 582.0,64.6" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+<circle cx="70.0" cy="262.8" r="2.8" fill="#2563eb"/>
+<circle cx="102.0" cy="250.5" r="2.8" fill="#2563eb"/>
+<circle cx="134.0" cy="238.2" r="2.8" fill="#2563eb"/>
+<circle cx="198.0" cy="213.5" r="2.8" fill="#2563eb"/>
+<circle cx="326.0" cy="163.9" r="2.8" fill="#2563eb"/>
+<circle cx="582.0" cy="64.6" r="2.8" fill="#2563eb"/>
+<line x1="392" y1="42" x2="408" y2="42" stroke="#2563eb" stroke-width="3"/>
+<text x="414" y="46" font-size="10" fill="#111827">short records</text>
+</svg>

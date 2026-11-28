@@ -1,0 +1,273 @@
+source,workload,configuration,layout,prefetch,byte_budget_kib,linger_ms,policy_flushes,policy_fsyncs,throughput_mbps,flush_ms_p50,sync_ms_p50,tenant,kind,weight,offered_mib,flushed_mib,requests,wait_p50,wait_p99,wait_max,excess_p99,progress_gap_max
+simulator,mixed,"first-come, one fsync per request (naive)",fifo,0,,,1020,1020,133.24,5.19,0.0,chat-a,records,1.0,1.17,1.17,300,1500.71,2271.42,2288.8,2271.39,79.25
+simulator,mixed,"first-come, one fsync per request (naive)",fifo,0,,,1020,1020,133.24,5.19,0.0,chat-b,records,1.0,1.17,1.17,300,1508.15,2275.19,2296.34,2275.16,79.25
+simulator,mixed,"first-come, one fsync per request (naive)",fifo,0,,,1020,1020,133.24,5.19,0.0,chat-c,records,1.0,1.17,1.17,300,1515.6,2278.95,2303.88,2278.93,79.25
+simulator,mixed,"first-come, one fsync per request (naive)",fifo,0,,,1020,1020,133.24,5.19,0.0,bulk-x,stream,1.0,480.0,480.0,60,1137.6,2271.79,2283.26,2226.86,115.58
+simulator,mixed,"first-come, one fsync per request (naive)",fifo,0,,,1020,1020,133.24,5.19,0.0,bulk-y,stream,1.0,480.0,480.0,60,1164.82,2279.94,2300.03,2235.01,115.58
+simulator,mixed,"batched, one fsync per tenant file",per-tenant-files,0,512,8.0,1929,4479,37.48,11.7,0.0,chat-a,records,1.0,1.17,1.17,300,40.42,54.19,54.24,54.15,27.24
+simulator,mixed,"batched, one fsync per tenant file",per-tenant-files,0,512,8.0,1929,4479,37.48,11.7,0.0,chat-b,records,1.0,1.17,1.17,300,40.42,54.19,54.24,54.15,27.24
+simulator,mixed,"batched, one fsync per tenant file",per-tenant-files,0,512,8.0,1929,4479,37.48,11.7,0.0,chat-c,records,1.0,1.17,1.17,300,40.42,54.19,54.24,54.15,27.24
+simulator,mixed,"batched, one fsync per tenant file",per-tenant-files,0,512,8.0,1929,4479,37.48,11.7,0.0,bulk-x,stream,1.0,480.0,480.0,60,12834.88,21639.57,21937.03,21565.04,44.22
+simulator,mixed,"batched, one fsync per tenant file",per-tenant-files,0,512,8.0,1929,4479,37.48,11.7,0.0,bulk-y,stream,1.0,480.0,480.0,60,13744.31,22107.24,22125.25,22032.71,84.35
+simulator,mixed,"batched, shared log (recommended)",shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,chat-a,records,1.0,1.17,1.17,300,9.97,13.03,13.04,13.0,26.09
+simulator,mixed,"batched, shared log (recommended)",shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,chat-b,records,1.0,1.17,1.17,300,9.97,13.03,13.04,13.0,26.09
+simulator,mixed,"batched, shared log (recommended)",shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,chat-c,records,1.0,1.17,1.17,300,9.97,13.03,13.04,13.0,26.09
+simulator,mixed,"batched, shared log (recommended)",shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,bulk-x,stream,1.0,480.0,480.0,60,4128.22,8285.11,8433.81,8210.58,36.82
+simulator,mixed,"batched, shared log (recommended)",shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,bulk-y,stream,1.0,480.0,480.0,60,5261.04,8914.11,8932.11,8839.57,52.4
+simulator,mixed,bytes=16K,shared-log,0,16,8.0,61666,61666,3.01,5.22,0.0,chat-a,records,1.0,1.17,1.17,300,18.24,20.8,20.85,19.87,25.35
+simulator,mixed,bytes=16K,shared-log,0,16,8.0,61666,61666,3.01,5.22,0.0,chat-b,records,1.0,1.17,1.17,300,18.24,20.8,20.85,19.87,31.33
+simulator,mixed,bytes=16K,shared-log,0,16,8.0,61666,61666,3.01,5.22,0.0,chat-c,records,1.0,1.17,1.17,300,7.85,10.41,17.07,9.48,25.35
+simulator,mixed,bytes=16K,shared-log,0,16,8.0,61666,61666,3.01,5.22,0.0,bulk-x,stream,1.0,480.0,480.0,60,166005.52,313529.32,316924.07,311619.59,35.82
+simulator,mixed,bytes=16K,shared-log,0,16,8.0,61666,61666,3.01,5.22,0.0,bulk-y,stream,1.0,480.0,480.0,60,164220.29,311997.11,316264.59,310087.37,52.6
+simulator,mixed,bytes=32K,shared-log,0,32,8.0,30834,30834,5.96,5.26,0.0,chat-a,records,1.0,1.17,1.17,300,18.46,20.94,20.98,20.47,25.54
+simulator,mixed,bytes=32K,shared-log,0,32,8.0,30834,30834,5.96,5.26,0.0,chat-b,records,1.0,1.17,1.17,300,18.46,20.94,20.98,20.47,31.58
+simulator,mixed,bytes=32K,shared-log,0,32,8.0,30834,30834,5.96,5.26,0.0,chat-c,records,1.0,1.17,1.17,300,7.98,10.45,17.26,9.98,25.54
+simulator,mixed,bytes=32K,shared-log,0,32,8.0,30834,30834,5.96,5.26,0.0,bulk-x,stream,1.0,480.0,480.0,60,82578.2,156129.9,157972.07,155167.37,35.86
+simulator,mixed,bytes=32K,shared-log,0,32,8.0,30834,30834,5.96,5.26,0.0,bulk-y,stream,1.0,480.0,480.0,60,82052.6,155677.28,157771.14,154714.75,52.76
+simulator,mixed,bytes=64K,shared-log,0,64,8.0,15418,15418,11.74,5.35,0.0,chat-a,records,1.0,1.17,1.17,300,18.71,21.33,21.39,21.09,27.37
+simulator,mixed,bytes=64K,shared-log,0,64,8.0,15418,15418,11.74,5.35,0.0,chat-b,records,1.0,1.17,1.17,300,18.68,21.33,21.39,21.09,32.09
+simulator,mixed,bytes=64K,shared-log,0,64,8.0,15418,15418,11.74,5.35,0.0,chat-c,records,1.0,1.17,1.17,300,8.04,10.67,11.72,10.43,23.85
+simulator,mixed,bytes=64K,shared-log,0,64,8.0,15418,15418,11.74,5.35,0.0,bulk-x,stream,1.0,480.0,480.0,60,40787.27,77360.28,78395.32,76871.35,35.92
+simulator,mixed,bytes=64K,shared-log,0,64,8.0,15418,15418,11.74,5.35,0.0,bulk-y,stream,1.0,480.0,480.0,60,41045.0,77579.03,78480.58,77090.1,53.07
+simulator,mixed,bytes=128K,shared-log,0,128,8.0,7710,7710,22.76,5.52,0.0,chat-a,records,1.0,1.17,1.17,300,13.73,16.48,16.53,16.36,27.74
+simulator,mixed,bytes=128K,shared-log,0,128,8.0,7710,7710,22.76,5.52,0.0,chat-b,records,1.0,1.17,1.17,300,11.05,16.43,16.53,16.3,23.06
+simulator,mixed,bytes=128K,shared-log,0,128,8.0,7710,7710,22.76,5.52,0.0,chat-c,records,1.0,1.17,1.17,300,8.25,11.0,11.72,10.88,23.06
+simulator,mixed,bytes=128K,shared-log,0,128,8.0,7710,7710,22.76,5.52,0.0,bulk-x,stream,1.0,480.0,480.0,60,20204.31,38243.81,38741.21,37991.67,36.05
+simulator,mixed,bytes=128K,shared-log,0,128,8.0,7710,7710,22.76,5.52,0.0,bulk-y,stream,1.0,480.0,480.0,60,20233.43,38266.6,38741.99,38014.47,53.69
+simulator,mixed,bytes=256K,shared-log,0,256,8.0,3856,3856,42.91,5.85,0.0,chat-a,records,1.0,1.17,1.17,300,8.8,11.68,11.72,11.61,24.43
+simulator,mixed,bytes=256K,shared-log,0,256,8.0,3856,3856,42.91,5.85,0.0,chat-b,records,1.0,1.17,1.17,300,8.8,11.68,11.72,11.61,24.43
+simulator,mixed,bytes=256K,shared-log,0,256,8.0,3856,3856,42.91,5.85,0.0,chat-c,records,1.0,1.17,1.17,300,8.8,11.68,11.72,11.61,24.43
+simulator,mixed,bytes=256K,shared-log,0,256,8.0,3856,3856,42.91,5.85,0.0,bulk-x,stream,1.0,480.0,480.0,60,9780.83,18570.14,18817.28,18436.41,36.31
+simulator,mixed,bytes=256K,shared-log,0,256,8.0,3856,3856,42.91,5.85,0.0,bulk-y,stream,1.0,480.0,480.0,60,9958.9,18720.19,18870.7,18586.46,50.4
+simulator,mixed,bytes=512K,shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,chat-a,records,1.0,1.17,1.17,300,9.97,13.03,13.04,13.0,26.09
+simulator,mixed,bytes=512K,shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,chat-b,records,1.0,1.17,1.17,300,9.97,13.03,13.04,13.0,26.09
+simulator,mixed,bytes=512K,shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,chat-c,records,1.0,1.17,1.17,300,9.97,13.03,13.04,13.0,26.09
+simulator,mixed,bytes=512K,shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,bulk-x,stream,1.0,480.0,480.0,60,4128.22,8285.11,8433.81,8210.58,36.82
+simulator,mixed,bytes=512K,shared-log,0,512,8.0,1929,1929,76.98,6.52,0.0,bulk-y,stream,1.0,480.0,480.0,60,5261.04,8914.11,8932.11,8839.57,52.4
+simulator,mixed,bytes=1024K,shared-log,0,1024,8.0,971,971,127.36,7.86,0.0,chat-a,records,1.0,1.17,1.17,300,11.67,15.66,15.67,15.64,23.55
+simulator,mixed,bytes=1024K,shared-log,0,1024,8.0,971,971,127.36,7.86,0.0,chat-b,records,1.0,1.17,1.17,300,11.67,15.66,15.67,15.64,23.55
+simulator,mixed,bytes=1024K,shared-log,0,1024,8.0,971,971,127.36,7.86,0.0,chat-c,records,1.0,1.17,1.17,300,11.67,15.66,15.67,15.64,23.55
+simulator,mixed,bytes=1024K,shared-log,0,1024,8.0,971,971,127.36,7.86,0.0,bulk-x,stream,1.0,480.0,480.0,60,1793.38,3457.95,3523.77,3413.02,37.83
+simulator,mixed,bytes=1024K,shared-log,0,1024,8.0,971,971,127.36,7.86,0.0,bulk-y,stream,1.0,480.0,480.0,60,2461.0,4008.21,4008.21,3963.28,56.3
+simulator,mixed,bytes=2048K,shared-log,0,2048,8.0,542,542,160.81,10.33,0.0,chat-a,records,1.0,1.17,1.17,300,14.37,20.75,20.96,20.74,27.78
+simulator,mixed,bytes=2048K,shared-log,0,2048,8.0,542,542,160.81,10.33,0.0,chat-b,records,1.0,1.17,1.17,300,14.37,20.75,20.96,20.74,27.78
+simulator,mixed,bytes=2048K,shared-log,0,2048,8.0,542,542,160.81,10.33,0.0,chat-c,records,1.0,1.17,1.17,300,14.37,20.75,20.96,20.74,27.78
+simulator,mixed,bytes=2048K,shared-log,0,2048,8.0,542,542,160.81,10.33,0.0,bulk-x,stream,1.0,480.0,480.0,60,511.51,929.02,942.21,898.89,39.82
+simulator,mixed,bytes=2048K,shared-log,0,2048,8.0,542,542,160.81,10.33,0.0,bulk-y,stream,1.0,480.0,480.0,60,1007.76,1650.49,1668.31,1620.36,56.04
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-0,records,1.0,1.56,1.56,400,7.46,7.46,7.46,6.53,10.0
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-1,records,1.0,1.56,1.56,400,7.46,7.46,7.46,6.53,13.73
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-2,records,1.0,1.56,1.56,400,7.46,7.46,7.46,6.53,13.73
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-3,records,1.0,1.56,1.56,400,3.73,3.73,3.73,2.8,10.0
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-4,records,1.0,1.56,1.56,400,3.73,3.73,3.73,2.8,10.0
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-5,records,1.0,1.56,1.56,400,7.46,7.46,7.46,6.53,13.73
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-6,records,1.0,1.56,1.56,400,7.46,7.46,7.46,6.53,13.73
+simulator,fsync-bound,bytes=16K,shared-log,0,16,8.0,800,800,3.13,3.73,0.0,rec-7,records,1.0,1.56,1.56,400,7.46,7.46,7.46,6.53,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=32K,shared-log,0,32,8.0,400,400,3.13,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.29,10.0
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=64K,shared-log,0,64,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.52,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=128K,shared-log,0,128,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.64,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=256K,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=512K,shared-log,0,512,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.72,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=1024K,shared-log,0,1024,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.74,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,bytes=2048K,shared-log,0,2048,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.75,11.76
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=0ms,shared-log,0,256,0.0,400,400,3.13,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,3.76,3.76,3.76,3.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=2ms,shared-log,0,256,2.0,400,400,3.13,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,5.76,5.76,5.76,5.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=4ms,shared-log,0,256,4.0,400,400,3.13,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,7.76,7.76,7.76,7.69,10.0
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=8ms,shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-0,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-1,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-2,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-3,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-4,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-5,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-6,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=16ms,shared-log,0,256,16.0,200,200,3.13,3.82,0.0,rec-7,records,1.0,1.56,1.56,400,19.82,19.82,19.82,19.75,20.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-0,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-1,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-2,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-3,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-4,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-5,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-6,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,linger=32ms,shared-log,0,256,32.0,100,100,3.13,3.94,0.0,rec-7,records,1.0,1.56,1.56,400,25.94,35.94,35.94,35.87,40.0
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-0,records,1.0,1.56,1.56,400,4329.36,8394.19,8472.96,8394.17,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-1,records,1.0,1.56,1.56,400,4333.36,8397.9,8476.67,8397.88,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-2,records,1.0,1.56,1.56,400,4337.35,8401.62,8480.38,8401.6,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-3,records,1.0,1.56,1.56,400,4341.35,8405.33,8484.09,8405.31,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-4,records,1.0,1.56,1.56,400,4345.35,8409.05,8487.79,8409.02,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-5,records,1.0,1.56,1.56,400,4349.34,8412.76,8491.5,8412.74,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-6,records,1.0,1.56,1.56,400,4353.34,8416.47,8495.21,8416.45,32.8
+simulator,fsync-bound,one fsync per record,shared-log,0,,,3200,3200,1.0,3.9,0.0,rec-7,records,1.0,1.56,1.56,400,4357.33,8420.19,8498.92,8420.16,32.8
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-0,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-1,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-2,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-3,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-4,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-5,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-6,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,fsync-bound,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,400,400,3.12,3.76,0.0,rec-7,records,1.0,1.56,1.56,400,11.76,11.76,11.76,11.69,11.76
+simulator,records-only,shared-log 512K/8ms,shared-log,0,512,8.0,300,300,0.59,3.72,0.0,chat-a,records,1.0,1.17,1.17,300,11.72,11.72,11.72,11.69,20.0
+simulator,records-only,shared-log 512K/8ms,shared-log,0,512,8.0,300,300,0.59,3.72,0.0,chat-b,records,1.0,1.17,1.17,300,11.72,11.72,11.72,11.69,20.0
+simulator,records-only,shared-log 512K/8ms,shared-log,0,512,8.0,300,300,0.59,3.72,0.0,chat-c,records,1.0,1.17,1.17,300,11.72,11.72,11.72,11.69,20.0
+simulator,streams-only,shared-log 512K/8ms,shared-log,0,512,8.0,1920,1920,76.99,6.52,0.0,bulk-x,stream,1.0,480.0,480.0,60,4627.89,8778.64,8884.94,8704.1,35.1
+simulator,streams-only,shared-log 512K/8ms,shared-log,0,512,8.0,1920,1920,76.99,6.52,0.0,bulk-y,stream,1.0,480.0,480.0,60,4652.02,8797.09,8884.0,8722.56,50.67
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-0,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-1,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-2,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-3,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-4,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-5,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-6,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,chat-7,records,1.0,1.17,1.17,300,11.76,12.82,12.83,12.78,16.21
+simulator,chatty,shared-log 512K/8ms,shared-log,0,512,8.0,402,402,45.76,5.88,0.0,bulk-z,stream,1.0,128.0,128.0,8,741.95,1089.55,1089.55,940.48,6.52
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,250,250,20.57,5.9,5.52,chat-a,records,1.0,0.47,0.47,120,12.64,30.96,31.38,30.9,35.78
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,250,250,20.57,5.9,5.52,chat-b,records,1.0,0.47,0.47,120,12.64,30.96,31.38,30.9,35.78
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,250,250,20.57,5.9,5.52,chat-c,records,1.0,0.47,0.47,120,12.64,30.96,31.38,30.9,35.78
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,250,250,20.57,5.9,5.52,bulk-x,stream,1.0,24.0,24.0,6,447.07,982.45,982.45,915.59,36.86
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,250,250,20.57,5.9,5.52,bulk-y,stream,1.0,24.0,24.0,6,490.29,1001.85,1001.85,934.98,50.1
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,257,257,20.65,4.7,4.48,chat-a,records,1.0,0.47,0.47,120,12.38,17.24,17.69,17.17,32.77
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,257,257,20.65,4.7,4.48,chat-b,records,1.0,0.47,0.47,120,12.38,17.24,17.69,17.17,32.77
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,257,257,20.65,4.7,4.48,chat-c,records,1.0,0.47,0.47,120,12.38,17.24,17.69,17.17,32.77
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,257,257,20.65,4.7,4.48,bulk-x,stream,1.0,24.0,24.0,6,571.15,860.39,860.39,793.53,42.08
+real,mixed-real,"shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,257,257,20.65,4.7,4.48,bulk-y,stream,1.0,24.0,24.0,6,556.15,845.39,845.39,778.53,54.0
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,190,190,20.65,4.63,4.39,chat-a,records,1.0,0.47,0.47,120,12.41,16.58,21.91,16.55,29.73
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,190,190,20.65,4.63,4.39,chat-b,records,1.0,0.47,0.47,120,12.41,16.58,21.91,16.55,29.73
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,190,190,20.65,4.63,4.39,chat-c,records,1.0,0.47,0.47,120,12.41,16.58,21.91,16.55,29.73
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,190,190,20.65,4.63,4.39,bulk-x,stream,1.0,24.0,24.0,6,96.2,186.58,186.58,149.32,38.84
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,190,190,20.65,4.63,4.39,bulk-y,stream,1.0,24.0,24.0,6,145.42,240.38,240.38,203.11,53.52
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,194,194,20.65,4.63,4.41,chat-a,records,1.0,0.47,0.47,120,12.74,16.77,17.45,16.73,27.21
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,194,194,20.65,4.63,4.41,chat-b,records,1.0,0.47,0.47,120,12.74,16.77,17.45,16.73,27.21
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,194,194,20.65,4.63,4.41,chat-c,records,1.0,0.47,0.47,120,12.74,16.77,17.45,16.73,27.21
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,194,194,20.65,4.63,4.41,bulk-x,stream,1.0,24.0,24.0,6,93.07,132.46,132.46,95.2,36.74
+real,mixed-real,"shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,194,194,20.65,4.63,4.41,bulk-y,stream,1.0,24.0,24.0,6,142.67,177.46,177.46,140.2,50.67
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,141,141,20.64,4.38,4.31,chat-a,records,1.0,0.47,0.47,120,12.4,16.2,17.22,16.19,25.34
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,141,141,20.64,4.38,4.31,chat-b,records,1.0,0.47,0.47,120,12.4,16.2,17.22,16.19,25.34
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,141,141,20.64,4.38,4.31,chat-c,records,1.0,0.47,0.47,120,12.4,16.2,17.22,16.19,25.34
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,141,141,20.64,4.38,4.31,bulk-x,stream,1.0,24.0,24.0,6,15.42,30.6,30.6,15.53,54.01
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,141,141,20.64,4.38,4.31,bulk-y,stream,1.0,24.0,24.0,6,17.41,26.89,26.89,11.82,55.66
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,140,140,20.63,5.1,5.01,chat-a,records,1.0,0.47,0.47,120,12.73,17.27,17.33,17.26,28.57
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,140,140,20.63,5.1,5.01,chat-b,records,1.0,0.47,0.47,120,12.73,17.27,17.33,17.26,28.57
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,140,140,20.63,5.1,5.01,chat-c,records,1.0,0.47,0.47,120,12.73,17.27,17.33,17.26,28.57
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,140,140,20.63,5.1,5.01,bulk-x,stream,1.0,24.0,24.0,6,15.65,26.78,26.78,11.71,54.3
+real,mixed-real,"shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,140,140,20.63,5.1,5.01,bulk-y,stream,1.0,24.0,24.0,6,19.14,22.12,22.12,7.05,56.78
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,419,19.04,25.82,25.46,chat-a,records,1.0,0.47,0.47,120,46.35,78.39,78.5,78.35,55.16
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,419,19.04,25.82,25.46,chat-b,records,1.0,0.47,0.47,120,46.35,78.39,78.5,78.35,55.16
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,419,19.04,25.82,25.46,chat-c,records,1.0,0.47,0.47,120,46.35,78.39,78.5,78.35,55.16
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,419,19.04,25.82,25.46,bulk-x,stream,1.0,24.0,24.0,6,1359.66,2176.07,2176.07,2138.8,86.66
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,419,19.04,25.82,25.46,bulk-y,stream,1.0,24.0,24.0,6,1881.35,2251.72,2251.72,2214.45,86.66
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,469,20.0,22.12,21.76,chat-a,records,1.0,0.47,0.47,120,38.68,69.03,72.22,68.99,38.0
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,469,20.0,22.12,21.76,chat-b,records,1.0,0.47,0.47,120,38.68,69.03,72.22,68.99,38.0
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,469,20.0,22.12,21.76,chat-c,records,1.0,0.47,0.47,120,38.68,69.03,72.22,68.99,38.0
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,469,20.0,22.12,21.76,bulk-x,stream,1.0,24.0,24.0,6,948.9,1859.3,1859.3,1822.03,80.49
+real,mixed-real,"per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,101,469,20.0,22.12,21.76,bulk-y,stream,1.0,24.0,24.0,6,1412.64,2124.78,2124.78,2087.52,80.49
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,197,197,20.62,4.76,4.61,chat-a,records,1.0,0.47,0.47,120,12.92,30.65,32.17,30.62,34.77
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,197,197,20.62,4.76,4.61,chat-b,records,1.0,0.47,0.47,120,12.92,30.65,32.17,30.62,34.77
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,197,197,20.62,4.76,4.61,chat-c,records,1.0,0.47,0.47,120,12.92,30.65,32.17,30.62,34.77
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,197,197,20.62,4.76,4.61,bulk-x,stream,1.0,24.0,24.0,6,76.42,91.06,91.06,53.79,50.92
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,197,197,20.62,4.76,4.61,bulk-y,stream,1.0,24.0,24.0,6,95.4,114.22,114.22,76.95,68.5
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,202,202,20.58,4.59,4.47,chat-a,records,1.0,0.47,0.47,120,12.83,24.94,27.05,24.9,30.83
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,202,202,20.58,4.59,4.47,chat-b,records,1.0,0.47,0.47,120,12.83,24.94,27.05,24.9,30.83
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,202,202,20.58,4.59,4.47,chat-c,records,1.0,0.47,0.47,120,12.83,24.94,27.05,24.9,30.83
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,202,202,20.58,4.59,4.47,bulk-x,stream,1.0,24.0,24.0,6,57.05,78.92,78.92,41.65,42.79
+real,mixed-real,"shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,202,202,20.58,4.59,4.47,bulk-y,stream,1.0,24.0,24.0,6,53.91,89.49,89.49,52.22,69.42
+simulator,mixed-real,"real-shaped: shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,266,266,20.66,4.7,0.0,chat-a,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.66,26.63
+simulator,mixed-real,"real-shaped: shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,266,266,20.66,4.7,0.0,chat-b,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.66,26.63
+simulator,mixed-real,"real-shaped: shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,266,266,20.66,4.7,0.0,chat-c,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.66,26.63
+simulator,mixed-real,"real-shaped: shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,266,266,20.66,4.7,0.0,bulk-x,stream,1.0,24.0,24.0,6,358.08,637.43,637.43,570.56,36.1
+simulator,mixed-real,"real-shaped: shared log, 256 KiB / 8 ms",shared-log,0,256,8.0,266,266,20.66,4.7,0.0,bulk-y,stream,1.0,24.0,24.0,6,402.72,660.09,660.09,593.23,53.68
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,192,192,20.66,4.68,0.0,chat-a,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.69,26.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,192,192,20.66,4.68,0.0,chat-b,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.69,26.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,192,192,20.66,4.68,0.0,chat-c,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.69,26.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,192,192,20.66,4.68,0.0,bulk-x,stream,1.0,24.0,24.0,6,87.85,147.09,147.09,109.82,36.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms",shared-log,0,512,8.0,192,192,20.66,4.68,0.0,bulk-y,stream,1.0,24.0,24.0,6,163.31,206.81,206.81,169.54,51.23
+simulator,mixed-real,"real-shaped: shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,138,138,20.66,3.72,0.0,chat-a,records,1.0,0.47,0.47,120,11.72,14.7,14.7,14.69,25.74
+simulator,mixed-real,"real-shaped: shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,138,138,20.66,3.72,0.0,chat-b,records,1.0,0.47,0.47,120,11.72,14.7,14.7,14.69,25.74
+simulator,mixed-real,"real-shaped: shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,138,138,20.66,3.72,0.0,chat-c,records,1.0,0.47,0.47,120,11.72,14.7,14.7,14.69,25.74
+simulator,mixed-real,"real-shaped: shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,138,138,20.66,3.72,0.0,bulk-x,stream,1.0,24.0,24.0,6,16.98,16.98,16.98,1.91,52.47
+simulator,mixed-real,"real-shaped: shared log, 2048 KiB / 8 ms",shared-log,0,2048,8.0,138,138,20.66,3.72,0.0,bulk-y,stream,1.0,24.0,24.0,6,20.98,20.98,20.98,5.91,54.7
+simulator,mixed-real,"real-shaped: per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,107,483,20.59,23.93,0.0,chat-a,records,1.0,0.47,0.47,120,34.47,53.82,54.29,53.78,27.24
+simulator,mixed-real,"real-shaped: per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,107,483,20.59,23.93,0.0,chat-b,records,1.0,0.47,0.47,120,34.47,53.82,54.29,53.78,27.24
+simulator,mixed-real,"real-shaped: per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,107,483,20.59,23.93,0.0,chat-c,records,1.0,0.47,0.47,120,34.47,53.82,54.29,53.78,27.24
+simulator,mixed-real,"real-shaped: per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,107,483,20.59,23.93,0.0,bulk-x,stream,1.0,24.0,24.0,6,930.35,1748.02,1748.02,1710.75,43.98
+simulator,mixed-real,"real-shaped: per-tenant files, 512 KiB / 8 ms",per-tenant-files,0,512,8.0,107,483,20.59,23.93,0.0,bulk-y,stream,1.0,24.0,24.0,6,1463.95,1939.07,1939.07,1901.8,81.38
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,192,192,20.66,4.68,0.0,chat-a,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.69,26.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,192,192,20.66,4.68,0.0,chat-b,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.69,26.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,192,192,20.66,4.68,0.0,chat-c,records,1.0,0.47,0.47,120,11.72,11.72,11.72,11.69,26.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,192,192,20.66,4.68,0.0,bulk-x,stream,1.0,24.0,24.0,6,87.85,147.09,147.09,109.82,36.58
+simulator,mixed-real,"real-shaped: shared log, 512 KiB / 8 ms, prefetch 2",shared-log,2,512,8.0,192,192,20.66,4.68,0.0,bulk-y,stream,1.0,24.0,24.0,6,163.31,206.81,206.81,169.54,51.23
